@@ -24,7 +24,7 @@ def process_calculation(operation, a_text, b_text):
     b_text = (b_text or "").strip()
 
     if operation != "add" and operation != "subtract" and operation != "multiply" and operation != "divide":
-        return ("ERROR", "", "UNKOWN_OPERATION")
+        return ("ERROR", "", "UNKNOWN_OPERATION")
 
 
     try:
