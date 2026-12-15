@@ -21,3 +21,21 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: bash scripts/check.sh
+  container-smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build container image
+        run: docker build -t batch-calculator:latest .
+
+      - name: Run container smoke test
+        run: |
+          mkdir -p ci-out
+          docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/ci-out:/out" batch-calculator:latest /data/normal.csv /out/normal-results.csv
+          docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/ci-out:/out" batch-calculator:latest /data/mixed.csv /out/mixed-results.csv > ci-out/mixed-stdout.txt 2> ci-out/mixed-stderr.txt
+          grep -q "1,OK,5.0," ci-out/normal-results.csv
+          grep -q "2,ERROR,,DIVISION_BY_ZERO" ci-out/mixed-results.csv
+          grep -q "Processed 8 records: 4 succeeded, 4 failed." ci-out/mixed-stdout.txt
