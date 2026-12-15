@@ -17,9 +17,9 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: 0372dfe17eff434ce0125faf8ebcd5cea9754ea5
-- Reused lab files, tests and examples: [calculator.py, test_calculator.py, requirements-dev.txt, ci.yml, deployment.yml & release.yml]
-- Feature branch and PR: [coursework, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, requirements-dev.txt, ci.yml, deployment.yml & release.yml
+- Feature branch and PR: coursework, https://github.com/KyRec005/calculator/pull/5, evidence/pr-review.pdf
+- Self-review: I managed to create the pull request with minimal problems. I did this by adding in extra code to the test_batch_calculator.py file to test the whole of the batch calculator fully. I had 2 minor syntax errors which were swiftly resolved. I then managed to push the altered files and create a pull request which is now merged with main.
 
 ## 2. Test failure, diagnosis and fix
 
@@ -36,22 +36,22 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
+- Common check script: scripts/check.sh, this runs pytest with a set -euo pipefail, .github/workflows/ci.yml executes scripts/check.sh, local checks and CI checks match
 - Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Blocked commit attempt: [I broke the hook in batch_calculator.py by changing add(a, b) to be add(a, b) + 1. This caused a blocked hook, git commit -m "Test broken addition" > evidence/hook-blocked.txt 2>&1 || true and working-tree state]
+- Permitted commit after the fix: I reverted the changes from batch_calculator.py and committed this which git allowed and 17048a4
+- Hook limitations and independent CI checks: Hooks are local which live in a hidden holder (.git). This means that git does not automatically enforce these. This allows developers to be able to bypass the hook using certain commands (such as git commit --no-verify). However a CI check runs on GitHub actions making sure that it is all checked
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: python3 batch_runner.py data/normal.csv evidence/native-normal-results.csv, python3 batch_runner.py data/mixed.csv evidence/native-mixed-results.csv and sevidence/native-normal-results.csv, evidence/native-mixed-results.csv, evidence/native-mixed-stdout.txt, and evidence/native-mixed-stderr.txt 
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Mixed-run interpretation: Processed 8 records: 4 succeeded, 4 failed, row 2 failed with status=ERROR and error_code=DIVISION_BY_ZERO and row 3 returned OK,20.0
+- Python version and Docker environment: [Python 3.12.3 and docker]
 
 ## 5. Container checks in CI during development
 

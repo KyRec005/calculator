@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/patelkrb/h-drive/calculator
+collecting ... collected 14 items
+
+test_batch_calculator.py::test_process_calculation_add PASSED            [  7%]
+test_batch_calculator.py::test_process_calculation_other_operations PASSED [ 14%]
+test_batch_calculator.py::test_process_calculation_negatives_and_whitespaces PASSED [ 21%]
+test_batch_calculator.py::test_process_calculation_decimals PASSED       [ 28%]
+test_batch_calculator.py::test_process_calculation_unknown_operation PASSED [ 35%]
+test_batch_calculator.py::test_process_calculation_invalid_number PASSED [ 42%]
+test_batch_calculator.py::test_process_calculation_division_by_zero PASSED [ 50%]
+test_batch_calculator.py::test_process_calculation_error_priority PASSED [ 57%]
+test_calculator.py::test_add PASSED                                      [ 64%]
+test_calculator.py::test_divide PASSED                                   [ 71%]
+test_calculator.py::test_sub PASSED                                      [ 78%]
+test_calculator.py::test_multiply PASSED                                 [ 85%]
+test_calculator.py::test_divide_uneven PASSED                            [ 92%]
+test_calculator.py::test_circuleArea PASSED                              [100%]
+
+============================== 14 passed in 0.12s ==============================
+[coursework 17048a4] Verify pre-commit hook permits valid commit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
