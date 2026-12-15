@@ -38,7 +38,7 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Common check script: scripts/check.sh, this runs pytest with a set -euo pipefail, .github/workflows/ci.yml executes scripts/check.sh, local checks and CI checks match
 - Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [I broke the hook in batch_calculator.py by changing add(a, b) to be add(a, b) + 1. This caused a blocked hook, git commit -m "Test broken addition" > evidence/hook-blocked.txt 2>&1 || true and working-tree state]
+- Blocked commit attempt: I broke the hook in batch_calculator.py by changing add(a, b) to be add(a, b) + 1. This caused a blocked hook, git commit -m "Test broken addition" > evidence/hook-blocked.txt 2>&1 || true and working-tree state
 - Permitted commit after the fix: I reverted the changes from batch_calculator.py and committed this which git allowed and 17048a4
 - Hook limitations and independent CI checks: Hooks are local which live in a hidden holder (.git). This means that git does not automatically enforce these. This allows developers to be able to bypass the hook using certain commands (such as git commit --no-verify). However a CI check runs on GitHub actions making sure that it is all checked
 
@@ -51,14 +51,14 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: Processed 8 records: 4 succeeded, 4 failed, row 2 failed with status=ERROR and error_code=DIVISION_BY_ZERO and row 3 returned OK,20.0
-- Python version and Docker environment: [Python 3.12.3 and docker]
+- Python version and Docker environment: [Python 3.12.3, podman version 4.9.3]
 
 ## 5. Container checks in CI during development
 
 - Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Test gate, image build and smoke-test outcomes: I ran scripts/check.sh which passed first try, along with a docker build that created the image cleanly. the containerised smoke test also passed without any errors
+- Smoke fixture and expected-output check: data/normal.csv and data/mixed.csv, Record 2: DIVISION_BY_ZERO Record 4: UNKNOWN_OPERATION Record 5: INVALID_NUMBER Record 8: INVALID_NUMBER
+- Failure handling: If the check.sh fails inside the tests job then the pytest will return a 1 causing the test to fail. This is because tests is required to check the status on main and gitHub blocks failed tests from merging. Additionally, if docker build fails then docker run will crash and any grep check will also fail to find the csv information (row, error code, summary line)
 
 ## 6. Reproduction notes
 

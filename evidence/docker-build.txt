@@ -1,0 +1,12 @@
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+STEP 1/4: FROM docker.io/library/python:3.11-slim
+STEP 2/4: WORKDIR /app
+--> Using cache 94e146664275f614e739a896faf5c28b5507d5594f2d30b8e546a5c051c7146f
+--> 94e146664275
+STEP 3/4: COPY calculator.py batch_calculator.py batch_runner.py ./
+--> 2d8f6375be9c
+STEP 4/4: ENTRYPOINT ["python3", "batch_runner.py"]
+COMMIT localhost/batch-calculator:latest
+--> 3eb7fd014dc5
+Successfully tagged localhost/batch-calculator:latest
+3eb7fd014dc59d6cb4d0f9af9777dcae65f8fac7f097cb62e600020115cde6ed
