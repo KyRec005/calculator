@@ -44,7 +44,7 @@ def process_calculation(operation, a_text, b_text):
 
 
     if operation == "add":
-        result = add(a, b) + 1
+        result = add(a, b)
         return("OK", result, "")
     elif operation == "subtract":
         result = subtract(a, b)
