@@ -16,9 +16,9 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: [0372dfe17eff434ce0125faf8ebcd5cea9754ea5]
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
+- Starting commit: 0372dfe17eff434ce0125faf8ebcd5cea9754ea5
+- Reused lab files, tests and examples: [calculator.py, test_calculator.py, requirements-dev.txt, ci.yml, deployment.yml & release.yml]
+- Feature branch and PR: [coursework, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
@@ -30,7 +30,7 @@ missing feature is acceptable; retain the test in the final suite.
 - Expected result and actual failure: [your explanation]
 - Before/fix commits: [hashes]
 - Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+- Failing/passing CI runs: https://github.com/KyRec005/calculator/actions/runs/49405266292 (before fix),https://github.com/KyRec005/calculator/actions/runs/49575263819 (after fix) , 8ef17831510cf452fc53bf7c17f0284d4ee8b573 (failed commit hash), a6a92b87f5a0f9a9c6dc2a07c82ac4e386777ec2 (fixed commit hash). I have presented two different CIs here. One of which was a failed one as there was no code in the batch_calculator.py. I then went into the file and added the nessecary code to make sure that the second commit worked perfectly and passed. 
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
 
